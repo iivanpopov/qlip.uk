@@ -1,9 +1,7 @@
 import { createFactory } from 'hono/factory'
 
-import type { Room } from '#/objects/room'
-
-interface Env {
-  Bindings: __BaseEnv_CloudflareBindings
+interface HonoEnv {
+  Bindings: Cloudflare.Env
 }
 
-export const hono = createFactory<Env>()
+export const hono = createFactory<HonoEnv>()

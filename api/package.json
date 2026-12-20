@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "build": "wrangler deploy --dry-run --outdir dist",
+    "dev": "cf dev",
+    "build": "cf build",
     "check": "bun check --no-script",
-    "deploy": "wrangler deploy --minify",
-    "types": "wrangler types --env-interface CloudflareBindings"
+    "deploy": "cf deploy",
+    "types": "cf workers types"
   },
   "dependencies": {
     "@hono/cloudflare-workers": "^1.0.1",
@@ -19,8 +19,10 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@types/node": "catalog:",
+    "cf": "catalog:",
     "typescript": "catalog:",
-    "wrangler": "catalog:"
+    "vite": "catalog:"
   }
 }

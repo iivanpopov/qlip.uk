@@ -3,5 +3,6 @@ dist
 .env*
 *.local
 !*.example
+.cloudflare
 .wrangler
 .svelte-check

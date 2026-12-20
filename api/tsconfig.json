@@ -11,5 +11,6 @@
       "#/*": ["./src/*"]
     },
     "types": ["node"]
-  }
+  },
+  "include": ["src", "cloudflare.config.ts", "vite.config.ts", ".cloudflare/types"]
 }
