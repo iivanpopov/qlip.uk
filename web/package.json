@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite dev",
-    "build": "vite build",
-    "check": "bun check --no-script && svelte-check --tsgo --tsconfig ./tsconfig.app.json",
+    "dev": "bun --bun vite dev",
+    "build": "bun --bun vite build",
+    "check": "bun check --no-script && bun --bun svelte-check --tsgo --tsconfig ./tsconfig.app.json",
     "deploy": "bun run build && cf deploy ./dist"
   },
   "dependencies": {

@@ -1,0 +1,21 @@
+commit-msg:
+  jobs:
+    - name: lint
+      run: bun .lefthook/lint-commit-msg.ts {1}
+
+pre-commit:
+  piped: true
+  jobs:
+    - name: fmt
+      glob: '*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,svelte,json,jsonc,css,scss,yaml,yml,md}'
+      run: bun fmt --no-script --staged
+      stage_fixed: true
+
+    - name: lint
+      glob: '*.{js,mjs,cjs,ts,mts,cts,jsx,tsx,svelte}'
+      run: bun lint --no-script --staged --fix
+      stage_fixed: true
+
+    - name: check
+      glob: '*.{js,mjs,cjs,ts,mts,cts,svelte}'
+      run: bun run --parallel --filter '*' check

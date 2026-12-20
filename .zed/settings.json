@@ -4,15 +4,7 @@
   "formatter": {
     "external": {
       "command": "bun",
-      "arguments": ["fmt", "--stdin-filepath", "{buffer_path}"]
-    }
-  },
-  "lsp": {
-    "typescript-ls": {
-      "binary": {
-        "path": "node_modules/.bin/tsrs",
-        "arguments": ["--lsp", "--stdio"]
-      }
+      "arguments": ["fmt", "--no-script", "--stdin-filepath", "{buffer_path}"]
     }
   },
   "languages": {

@@ -16,18 +16,17 @@
   "type": "module",
   "scripts": {
     "dev": "bun run --parallel --filter '*' dev",
-    "dev:web": "bun run --filter qlip-web dev",
-    "dev:api": "bun run --filter qlip-api dev",
     "build": "bun run --parallel --filter '*' build",
-    "check": "bun fmt --check && bun run --parallel --filter '*' check",
+    "fmt": "bun fmt --no-script",
+    "lint": "bun lint --no-script",
+    "check": "bun fmt --no-script --check && bun lint --no-script && bun check --no-script . && bun run --parallel --filter '*' check",
     "deploy": "bun run --sequential --filter '*' deploy",
     "deploy:web": "bun run --filter qlip-web deploy",
     "deploy:api": "bun run --filter qlip-api deploy",
-    "types": "bun run --filter qlip-api types",
-    "prepare": "git config core.hooksPath .hooks"
+    "prepare": "lefthook install"
   },
   "devDependencies": {
-    "tsrs": "0.23.0-ts7.1.0-beta"
+    "lefthook": "^2.3.3"
   },
-  "packageManager": "bun@1.4.4"
+  "packageManager": "bun@1.5.0"
 }

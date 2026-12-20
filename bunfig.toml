@@ -6,6 +6,7 @@ printWidth = 100
 semi = false
 singleQuote = true
 sortPackageJson = true
+ignorePatterns = ["bun.lock"]
 
 [fmt.sortImports]
 groups = [
@@ -25,3 +26,6 @@ groups = [
   ["side_effect", "side_effect_style"],
   "unknown",
 ]
+
+[lint]
+typeAware = false

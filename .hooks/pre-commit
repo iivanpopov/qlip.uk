@@ -1,6 +1,0 @@
-#!/bin/sh
-
-set -e
-
-bun fmt --staged
-bun run --parallel --filter '*' check
