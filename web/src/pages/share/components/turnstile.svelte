@@ -1,34 +1,34 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
+  import { onMount } from "svelte"
 
-  import { TURNSTILE_SITE_KEY } from '#/config'
+  import { TURNSTILE_SITE_KEY } from "#/config"
 
   interface RenderOptions {
     sitekey: string
     action?: string
     cData?: string
-    appearance?: 'always' | 'execute' | 'interaction-only'
-    execution?: 'render' | 'execute'
-    theme?: 'auto' | 'light' | 'dark'
-    size?: 'normal' | 'flexible' | 'compact'
+    appearance?: "always" | "execute" | "interaction-only"
+    execution?: "render" | "execute"
+    theme?: "auto" | "light" | "dark"
+    size?: "normal" | "flexible" | "compact"
     language?: string
     tabindex?: number
-    retry?: 'auto' | 'never'
-    'retry-interval'?: number
-    'refresh-expired'?: 'auto' | 'manual' | 'never'
-    'refresh-timeout'?: 'auto' | 'manual' | 'never'
-    'response-field'?: boolean
-    'response-field-name'?: string
-    'feedback-enabled'?: boolean
-    'offlabel-show-privacy'?: boolean
-    'offlabel-show-help'?: boolean
+    retry?: "auto" | "never"
+    "retry-interval"?: number
+    "refresh-expired"?: "auto" | "manual" | "never"
+    "refresh-timeout"?: "auto" | "manual" | "never"
+    "response-field"?: boolean
+    "response-field-name"?: string
+    "feedback-enabled"?: boolean
+    "offlabel-show-privacy"?: boolean
+    "offlabel-show-help"?: boolean
     callback?: (token: string) => void
-    'error-callback'?: (errorCode: string) => boolean | void
-    'expired-callback'?: () => void
-    'timeout-callback'?: () => void
-    'before-interactive-callback'?: () => void
-    'after-interactive-callback'?: () => void
-    'unsupported-callback'?: () => void
+    "error-callback"?: (errorCode: string) => boolean | void
+    "expired-callback"?: () => void
+    "timeout-callback"?: () => void
+    "before-interactive-callback"?: () => void
+    "after-interactive-callback"?: () => void
+    "unsupported-callback"?: () => void
   }
 
   type WidgetTarget = string | HTMLElement
@@ -53,7 +53,7 @@
 
     const widgetId = turnstile.render(container, {
       sitekey: TURNSTILE_SITE_KEY,
-      appearance: 'interaction-only',
+      appearance: "interaction-only",
       callback: (token) => onToken(token),
     })
 

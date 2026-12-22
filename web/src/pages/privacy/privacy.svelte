@@ -1,5 +1,5 @@
 <script lang="ts">
-  import LegalPage from '#/components/legal-page.svelte'
+  import LegalPage from "#/components/legal-page.svelte"
 </script>
 
 <LegalPage title="Privacy Policy">
@@ -110,8 +110,8 @@
       Technical logs may remain after a connection ends. Where Cloudflare Workers Logs are enabled,
       their retention follows Cloudflare's applicable settings, as described in its
       <a href="https://developers.cloudflare.com/workers/observability/logs/workers-logs/">
-        documentation</a
-      >. Cloudflare may retain other security and network records according to its
+        documentation
+      </a>. Cloudflare may retain other security and network records according to its
       <a href="https://www.cloudflare.com/privacypolicy/">Privacy Policy</a>.
     </p>
     <p>

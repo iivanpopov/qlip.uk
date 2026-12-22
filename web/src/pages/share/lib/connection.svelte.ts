@@ -1,13 +1,13 @@
-import { API_URL } from '#/config'
+import { API_URL } from "#/config"
 
 export const ConnectionStatus = {
-  Initializing: 'initializing',
-  Waiting: 'waiting',
-  Connecting: 'connecting',
-  Connected: 'connected',
-  Disconnected: 'disconnected',
-  Failed: 'failed',
-  Closed: 'closed',
+  Initializing: "initializing",
+  Waiting: "waiting",
+  Connecting: "connecting",
+  Connected: "connected",
+  Disconnected: "disconnected",
+  Failed: "failed",
+  Closed: "closed",
 } as const
 export type ConnectionStatus = (typeof ConnectionStatus)[keyof typeof ConnectionStatus]
 
@@ -32,7 +32,7 @@ export class Connection {
   constructor(private readonly options: ConnectionOptions) {}
 
   get isOpen() {
-    return this.channel?.readyState === 'open'
+    return this.channel?.readyState === "open"
   }
 
   private async closeRTC() {
@@ -51,17 +51,17 @@ export class Connection {
 
     this.ws = null
 
-    if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'close' }))
+    if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "close" }))
 
     return new Promise<void>((resolve) => {
       if (!ws || ws.readyState === WebSocket.CLOSED) return resolve()
 
       const onChange = () => resolve()
 
-      ws.addEventListener('close', onChange, { once: true })
+      ws.addEventListener("close", onChange, { once: true })
 
       setTimeout(() => {
-        ws.removeEventListener('close', onChange)
+        ws.removeEventListener("close", onChange)
         resolve()
       }, 3_000)
 
@@ -99,8 +99,8 @@ export class Connection {
     if (!iceServers) iceServers = await this.fetchIce(token)
 
     const peer = new RTCPeerConnection({ iceServers })
-    const channel = peer.createDataChannel('data', { negotiated: true, id: 0, ordered: true })
-    channel.binaryType = 'arraybuffer'
+    const channel = peer.createDataChannel("data", { negotiated: true, id: 0, ordered: true })
+    channel.binaryType = "arraybuffer"
 
     this.channel = channel
     channel.onmessage = (event: MessageEvent<string | ArrayBuffer>) => {
@@ -111,19 +111,19 @@ export class Connection {
     peer.onicecandidate = ({ candidate }) => {
       if (!candidate) return
 
-      const send = () => this.ws!.send(JSON.stringify({ type: 'candidate', candidate }))
+      const send = () => this.ws!.send(JSON.stringify({ type: "candidate", candidate }))
 
       if (this.ws?.readyState === WebSocket.CONNECTING)
-        this.ws.addEventListener('open', send, { once: true })
+        this.ws.addEventListener("open", send, { once: true })
       else if (this.ws?.readyState === WebSocket.OPEN) send()
     }
 
     peer.onconnectionstatechange = () => {
       if (signal.aborted || this.channel !== channel) return
 
-      if (peer.connectionState === 'disconnected') this.status = ConnectionStatus.Disconnected
-      else if (peer.connectionState === 'failed') this.status = ConnectionStatus.Failed
-      else if (peer.connectionState === 'connected' && channel.readyState === 'open')
+      if (peer.connectionState === "disconnected") this.status = ConnectionStatus.Disconnected
+      else if (peer.connectionState === "failed") this.status = ConnectionStatus.Failed
+      else if (peer.connectionState === "connected" && channel.readyState === "open")
         this.status = ConnectionStatus.Connected
     }
 
@@ -145,7 +145,7 @@ export class Connection {
       if (signal.aborted || this.channel !== channel) return
 
       const { error } = event as RTCErrorEvent
-      const remoteClosed = error.errorDetail === 'sctp-failure' && error.sctpCauseCode === 12
+      const remoteClosed = error.errorDetail === "sctp-failure" && error.sctpCauseCode === 12
 
       this.status = remoteClosed ? ConnectionStatus.Disconnected : ConnectionStatus.Failed
     }
@@ -181,25 +181,25 @@ export class Connection {
     }
 
     const onMessage = async (message: MessageEvent) => {
-      if (signal.aborted || !this.ws || typeof message.data !== 'string') return
+      if (signal.aborted || !this.ws || typeof message.data !== "string") return
 
       const parsed = JSON.parse(message.data)
 
-      if (parsed.type === 'ready') {
+      if (parsed.type === "ready") {
         this.status = ConnectionStatus.Connecting
         let peer = await this.getRTC(token)
-        if (peer.connectionState !== 'new') {
+        if (peer.connectionState !== "new") {
           await this.closeRTC()
           peer = await this.getRTC(token)
         }
 
         await peer.setLocalDescription()
 
-        this.ws.send(JSON.stringify({ type: 'offer', offer: peer.localDescription }))
-      } else if (parsed.type === 'offer') {
+        this.ws.send(JSON.stringify({ type: "offer", offer: peer.localDescription }))
+      } else if (parsed.type === "offer") {
         this.status = ConnectionStatus.Connecting
         let peer = await this.getRTC(token)
-        if (peer.connectionState !== 'new') {
+        if (peer.connectionState !== "new") {
           await this.closeRTC()
           peer = await this.getRTC(token)
         }
@@ -210,20 +210,20 @@ export class Connection {
         for (const candidate of this.candidates) await peer.addIceCandidate(candidate)
         this.candidates.clear()
 
-        this.ws.send(JSON.stringify({ type: 'answer', answer: peer.localDescription }))
-      } else if (parsed.type === 'candidate') {
+        this.ws.send(JSON.stringify({ type: "answer", answer: peer.localDescription }))
+      } else if (parsed.type === "candidate") {
         const peer = await this.peer
 
         if (peer!.remoteDescription) await peer!.addIceCandidate(parsed.candidate)
         else this.candidates.add(parsed.candidate)
-      } else if (parsed.type === 'answer') {
+      } else if (parsed.type === "answer") {
         const peer = await this.peer
 
         await peer!.setRemoteDescription(parsed.answer)
 
         for (const candidate of this.candidates) await peer!.addIceCandidate(candidate)
         this.candidates.clear()
-      } else if (parsed.type === 'close') {
+      } else if (parsed.type === "close") {
         await this.closeRTC()
         if (!signal.aborted) this.status = ConnectionStatus.Disconnected
       }
@@ -256,9 +256,9 @@ export class Connection {
 
   send(message: string | ArrayBuffer) {
     const channel = this.channel
-    if (!channel || channel.readyState !== 'open') throw new Error('Data channel is not open')
+    if (!channel || channel.readyState !== "open") throw new Error("Data channel is not open")
 
-    if (typeof message === 'string') channel.send(message)
+    if (typeof message === "string") channel.send(message)
     else channel.send(message)
   }
 }

@@ -5,7 +5,7 @@ interface FileTransport {
   send(message: string | ArrayBuffer): void
 }
 
-type Metadata = { type: 'start'; name: string; mime: string; size: number } | { type: 'end' }
+type Metadata = { type: "start"; name: string; mime: string; size: number } | { type: "end" }
 
 interface Incoming {
   name: string
@@ -40,7 +40,7 @@ export class FileTransfer {
         while (queue.length && this.transport.isOpen && queue === this.outgoing) {
           const file = queue[0]
           this.transport.send(
-            JSON.stringify({ type: 'start', name: file.name, mime: file.type, size: file.size }),
+            JSON.stringify({ type: "start", name: file.name, mime: file.type, size: file.size }),
           )
 
           for (let offset = 0; offset < file.size; offset += CHUNK_SIZE) {
@@ -49,7 +49,7 @@ export class FileTransfer {
             this.transport.send(chunk)
           }
 
-          this.transport.send(JSON.stringify({ type: 'end' }))
+          this.transport.send(JSON.stringify({ type: "end" }))
           queue.shift()
         }
       } finally {
@@ -61,13 +61,13 @@ export class FileTransfer {
   }
 
   receive(message: string | ArrayBuffer) {
-    if (typeof message !== 'string') return this.incoming?.chunks.push(message)
+    if (typeof message !== "string") return this.incoming?.chunks.push(message)
 
     const metadata: Metadata = JSON.parse(message)
 
-    if (metadata.type === 'start') {
+    if (metadata.type === "start") {
       this.incoming = { name: metadata.name, mime: metadata.mime, size: metadata.size, chunks: [] }
-    } else if (metadata.type === 'end' && this.incoming) {
+    } else if (metadata.type === "end" && this.incoming) {
       const { chunks, name, mime, size } = this.incoming
       this.resetIncoming()
       const file = new File(chunks, name, { type: mime })

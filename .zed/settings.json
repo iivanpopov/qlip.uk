@@ -1,67 +1,64 @@
 {
   "format_on_save": "on",
   "prettier": { "allowed": false },
-  "formatter": {
-    "external": {
-      "command": "bun",
-      "arguments": ["fmt", "--no-script", "--stdin-filepath", "{buffer_path}"]
+  "lsp": {
+    "oxlint": {
+      "initialization_options": {
+        "settings": {
+          "run": "onType",
+          "fixKind": "safe_fix"
+        }
+      }
+    },
+    "oxfmt": {
+      "initialization_options": {
+        "settings": {
+          "fmt.disableNestedConfig": true,
+          "run": "onSave"
+        }
+      }
     }
   },
+  "formatter": [{ "language_server": { "name": "oxfmt" } }],
   "languages": {
-    "Svelte": {
+    "JavaScript": {
+      "code_actions_on_format": { "source.fixAll.oxc": true },
       "language_servers": [
-        "...",
-        "!vtsls",
-        "!stylelint-lsp",
-        "!oxfmt",
-        "!unocss-language-server",
-        "!tailwindcss-language-server",
-        "!oxlint",
-        "!eslint"
-      ]
-    },
-    "TypeScript": {
-      "language_servers": [
-        "typescript-ls",
         "...",
         "!vtsls",
         "!typescript-language-server",
-        "!stylelint-lsp",
-        "!oxfmt",
-        "!unocss-language-server",
-        "!tailwindcss-language-server",
-        "!oxlint",
-        "!eslint"
+        "!eslint",
+        "!tailwindcss-language-server"
+      ]
+    },
+    "JSX": {
+      "code_actions_on_format": { "source.fixAll.oxc": true },
+      "language_servers": [
+        "...",
+        "!vtsls",
+        "!typescript-language-server",
+        "!eslint",
+        "!tailwindcss-language-server"
+      ]
+    },
+    "TypeScript": {
+      "code_actions_on_format": { "source.fixAll.oxc": true },
+      "language_servers": [
+        "...",
+        "!vtsls",
+        "!typescript-language-server",
+        "!eslint",
+        "!tailwindcss-language-server"
       ]
     },
     "TSX": {
-      "language_servers": ["typescript-ls", "...", "!vtsls", "!typescript-language-server"]
-    },
-    "JavaScript": {
-      "language_servers": ["typescript-ls", "...", "!vtsls", "!typescript-language-server"]
-    },
-    "JSON": {
+      "code_actions_on_format": { "source.fixAll.oxc": true },
       "language_servers": [
         "...",
         "!vtsls",
-        "!stylelint-lsp",
-        "!oxfmt",
-        "!unocss-language-server",
-        "!tailwindcss-language-server",
-        "!oxlint",
-        "!eslint"
-      ]
-    },
-    "JSONC": {
-      "language_servers": [
-        "...",
-        "!vtsls",
-        "!stylelint-lsp",
-        "!oxfmt",
-        "!unocss-language-server",
-        "!tailwindcss-language-server",
-        "!oxlint",
-        "!eslint"
+        "!typescript-language-server",
+        "!eslint",
+        "!tailwindcss-language-server"
       ]
     }
   }

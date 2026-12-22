@@ -1,29 +1,29 @@
-import { bindings, defineConfig, exports } from 'cf/config'
+import { bindings, defineConfig, exports } from "cf/config"
 
 export default defineConfig({
   worker: {
-    name: 'qlip-api',
-    entrypoint: './src/index.ts',
-    compatibilityDate: '2026-10-21',
+    name: "qlip-api",
+    entrypoint: "./src/index.ts",
+    compatibilityDate: "2026-10-21",
     exports: {
-      Room: exports.durableObject({ storage: 'sqlite' }),
+      Room: exports.durableObject({ storage: "sqlite" }),
     },
     env: {
       ROOM: bindings.durableObject({
-        worker: 'qlip-api',
-        exportName: 'Room',
+        worker: "qlip-api",
+        exportName: "Room",
       }),
       TURN_TOKEN: bindings.secret(),
       TURNSTILE_SECRET: bindings.secret(),
       RATE_LIMITER: bindings.rateLimit({
-        namespace: '1',
+        namespace: "1",
         simple: {
           limit: 10,
           period: 60,
         },
       }),
     },
-    domains: ['api.qlip.uk'],
+    domains: ["api.qlip.uk"],
     observability: {
       logs: {
         enabled: true,

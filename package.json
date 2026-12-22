@@ -1,32 +1,26 @@
 {
   "name": "qlip.uk",
   "private": true,
-  "workspaces": {
-    "packages": [
-      "web",
-      "api"
-    ],
-    "catalog": {
-      "@types/node": "^26.6.6",
-      "cf": "^1.1.0",
-      "typescript": "^7.0.2",
-      "vite": "8.3.6"
-    }
-  },
   "type": "module",
   "scripts": {
-    "dev": "bun run --parallel --filter '*' dev",
-    "build": "bun run --parallel --filter '*' build",
-    "fmt": "bun fmt --no-script",
-    "lint": "bun lint --no-script",
-    "check": "bun fmt --no-script --check && bun lint --no-script && bun check --no-script . && bun run --parallel --filter '*' check",
-    "deploy": "bun run --sequential --filter '*' deploy",
-    "deploy:web": "bun run --filter qlip-web deploy",
-    "deploy:api": "bun run --filter qlip-api deploy",
-    "prepare": "lefthook install"
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r --parallel build",
+    "fmt": "vp fmt",
+    "lint": "vp lint",
+    "check": "vp check && pnpm -r --parallel check",
+    "deploy": "pnpm -r deploy",
+    "deploy:web": "pnpm --filter qlip-web deploy",
+    "deploy:api": "pnpm --filter qlip-api deploy",
+    "prepare": "lefthook install --reset-hooks-path"
   },
   "devDependencies": {
-    "lefthook": "^2.3.3"
+    "@iivanpopov/lefthook": "^0.1.0",
+    "@iivanpopov/oxfmt": "^0.1.0",
+    "@types/node": "catalog:",
+    "lefthook": "^2.3.3",
+    "svelte": "catalog:",
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
   },
-  "packageManager": "bun@1.5.0"
+  "packageManager": "pnpm@11.20.0"
 }

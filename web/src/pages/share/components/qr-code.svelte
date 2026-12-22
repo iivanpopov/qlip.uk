@@ -1,18 +1,18 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
-  import { encode } from 'uqr'
+  import { onMount } from "svelte"
+  import { encode } from "uqr"
 
   let { code, size }: { code: string; size: number } = $props()
 
   let canvas: HTMLCanvasElement
 
   onMount(() => {
-    const ctx = canvas.getContext('2d')
+    const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    const pixels = encode(code, { ecc: 'M', border: 0, boostEcc: false })
+    const pixels = encode(code, { ecc: "M", border: 0, boostEcc: false })
 
-    ctx.fillStyle = getComputedStyle(canvas).getPropertyValue('--qr-foreground').trim()
+    ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--qr-foreground").trim()
 
     const pixelSize = Math.floor(size / pixels.size)
 

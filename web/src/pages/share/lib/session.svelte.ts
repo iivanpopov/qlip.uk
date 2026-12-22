@@ -1,7 +1,6 @@
-import { generateFileName } from '../utils'
-
-import { Connection } from './connection.svelte'
-import { FileTransfer } from './file-transfer'
+import { generateFileName } from "../utils"
+import { Connection } from "./connection.svelte"
+import { FileTransfer } from "./file-transfer"
 
 export class Session {
   received = $state<File[]>([])
@@ -36,7 +35,7 @@ export class Session {
 
     if (!text) return
 
-    const type = 'text/plain'
+    const type = "text/plain"
     await this.transfer.enqueue(new File([text], generateFileName(type), { type }))
   }
 

@@ -1,17 +1,17 @@
 <script lang="ts">
-  import { ConnectionStatus } from '../lib'
+  import { ConnectionStatus } from "../lib"
 
   let { status }: { status: ConnectionStatus } = $props()
 
   const labels: Record<ConnectionStatus, string> = {
-    [ConnectionStatus.Initializing]: 'Preparing connection…',
-    [ConnectionStatus.Waiting]: 'Scan the QR code or open room on another device.',
-    [ConnectionStatus.Connecting]: 'Connecting devices...',
-    [ConnectionStatus.Connected]: 'Ready to send text and images.',
+    [ConnectionStatus.Initializing]: "Preparing connection…",
+    [ConnectionStatus.Waiting]: "Scan the QR code or open room on another device.",
+    [ConnectionStatus.Connecting]: "Connecting devices...",
+    [ConnectionStatus.Connected]: "Ready to send text and images.",
     [ConnectionStatus.Disconnected]:
-      'Connection to the other device was lost. Waiting for it to reconnect…',
-    [ConnectionStatus.Failed]: 'Could not connect. Check your network and reload the page.',
-    [ConnectionStatus.Closed]: 'Connection ended.',
+      "Connection to the other device was lost. Waiting for it to reconnect…",
+    [ConnectionStatus.Failed]: "Could not connect. Check your network and reload the page.",
+    [ConnectionStatus.Closed]: "Connection ended.",
   }
 </script>
 
@@ -30,17 +30,17 @@
     color: var(--muted-foreground);
   }
 
-  [data-status='failed'] {
+  [data-status="failed"] {
     background: var(--error);
     color: var(--error-foreground);
   }
 
-  [data-status='disconnected'] {
+  [data-status="disconnected"] {
     background: var(--warning);
     color: var(--warning-foreground);
   }
 
-  [data-status='connected'] {
+  [data-status="connected"] {
     background: var(--success);
     color: var(--success-foreground);
   }

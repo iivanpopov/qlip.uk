@@ -1,4 +1,4 @@
-import { AsyncLocalStorage } from 'node:async_hooks'
+import { AsyncLocalStorage } from "node:async_hooks"
 
 import {
   configure,
@@ -6,17 +6,17 @@ import {
   getConsoleSink,
   getLogfmtFormatter,
   getLogger,
-} from '@logtape/logtape'
+} from "@logtape/logtape"
 
 const formatter =
-  process.env.NODE_ENV === 'development'
+  process.env.NODE_ENV === "development"
     ? getAnsiColorFormatter({
-        timestamp: 'time',
+        timestamp: "time",
         timeZone: null,
         level: (level) => level.toUpperCase().padEnd(7),
-        category: ':',
-        categoryColor: 'cyan',
-        value: 'bare',
+        category: ":",
+        categoryColor: "cyan",
+        value: "bare",
         format: ({ timestamp, level, category, message }) =>
           `${timestamp} ${level} ${category} › ${message}`,
       })
@@ -30,12 +30,12 @@ await configure({
     }),
   },
   loggers: [
-    { category: ['hono'], sinks: ['console'], lowestLevel: 'debug' },
+    { category: ["hono"], sinks: ["console"], lowestLevel: "debug" },
     {
-      category: ['logtape', 'meta'],
+      category: ["logtape", "meta"],
       sinks: [],
     },
   ],
 })
 
-export const logger = getLogger(['hono'])
+export const logger = getLogger(["hono"])

@@ -1,12 +1,12 @@
 <script lang="ts">
-  import Privacy from './pages/privacy/privacy.svelte'
-  import Share from './pages/share/share.svelte'
-  import Terms from './pages/terms/terms.svelte'
+  import Privacy from "./pages/privacy/privacy.svelte"
+  import Share from "./pages/share/share.svelte"
+  import Terms from "./pages/terms/terms.svelte"
 
   let pathname = $state(window.location.pathname)
 
   const navigate = (to: string) => {
-    history.pushState(null, '', to)
+    history.pushState(null, "", to)
     pathname = to
   }
 
@@ -17,20 +17,20 @@
 
 <svelte:window onpopstate={onPopState} />
 
-{#if pathname === '/privacy'}
+{#if pathname === "/privacy"}
   <Privacy />
-{:else if pathname === '/terms'}
+{:else if pathname === "/terms"}
   <Terms />
 {:else}
   <Share />
 {/if}
 
 <small>
-  <button data-ghost onclick={() => navigate('/')}>{new Date().getFullYear()} Ivan Popov</button>
+  <button data-ghost onclick={() => navigate("/")}>{new Date().getFullYear()} Ivan Popov</button>
   /
-  <button data-ghost onclick={() => navigate('/privacy')}>Privacy</button>
+  <button data-ghost onclick={() => navigate("/privacy")}>Privacy</button>
   /
-  <button data-ghost onclick={() => navigate('/terms')}>Terms</button>
+  <button data-ghost onclick={() => navigate("/terms")}>Terms</button>
 </small>
 
 <style>

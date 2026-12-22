@@ -1,4 +1,4 @@
-import type { ContentfulStatusCode } from 'hono/utils/http-status'
+import type { ContentfulStatusCode } from "hono/utils/http-status"
 
 export class Exception {
   constructor(
@@ -14,24 +14,24 @@ export class Exception {
       }),
       {
         status: this.status,
-        headers: { 'Content-Type': 'application/json' },
+        headers: { "Content-Type": "application/json" },
       },
     )
   }
 
   static BadRequest(message?: string) {
-    return new Exception(400, 'Bad Request', message)
+    return new Exception(400, "Bad Request", message)
   }
 
   static Forbidden(message?: string) {
-    return new Exception(403, 'Forbidden', message)
+    return new Exception(403, "Forbidden", message)
   }
 
   static TooManyRequests(message?: string) {
-    return new Exception(429, 'Too Many Requests', message)
+    return new Exception(429, "Too Many Requests", message)
   }
 
   static InternalServerError(message?: string) {
-    return new Exception(500, 'Internal Server Error', message)
+    return new Exception(500, "Internal Server Error", message)
   }
 }

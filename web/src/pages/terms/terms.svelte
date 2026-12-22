@@ -1,14 +1,14 @@
 <script lang="ts">
-  import LegalPage from '#/components/legal-page.svelte'
+  import LegalPage from "#/components/legal-page.svelte"
 </script>
 
 <LegalPage title="Terms of Use">
   <p>
     These terms govern your use of qlip, available at qlip.uk and operated by Ivan Popov, an
     independent developer based in Ukraine. By using the service, you agree to these terms. If you
-    do not agree, please do not use it. For questions, email <a href="mailto:qlip.uk@proton.me"
-      >qlip.uk@proton.me</a
-    >.
+    do not agree, please do not use it. For questions, email <a href="mailto:qlip.uk@proton.me">
+      qlip.uk@proton.me
+    </a>.
   </p>
 
   <section>

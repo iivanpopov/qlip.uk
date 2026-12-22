@@ -1,6 +1,6 @@
-@import './fonts.css';
-@import './colors.css';
-@import './components.css';
+@import "./fonts.css";
+@import "./colors.css";
+@import "./components.css";
 
 :root {
   --foreground: var(--gray-8);
@@ -30,7 +30,7 @@
 }
 
 body {
-  font-family: 'Gabarito', sans-serif;
+  font-family: "Gabarito", sans-serif;
   line-height: 1.5;
   color: var(--foreground);
   background: var(--background);

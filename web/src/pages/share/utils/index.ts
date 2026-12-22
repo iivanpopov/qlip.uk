@@ -1,2 +1,2 @@
-export * from './generate-code'
-export * from './generate-file-name'
+export * from "./generate-code"
+export * from "./generate-file-name"

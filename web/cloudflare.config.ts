@@ -1,11 +1,11 @@
-import { defineConfig } from 'cf/config'
+import { defineConfig } from "cf/config"
 
 export default defineConfig({
   worker: {
-    name: 'qlip-web',
-    compatibilityDate: '2026-10-21',
+    name: "qlip-web",
+    compatibilityDate: "2026-10-21",
     assets: {
-      notFoundHandling: 'single-page-application',
+      notFoundHandling: "single-page-application",
     },
     observability: {
       logs: {

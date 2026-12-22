@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { onMount } from 'svelte'
+  import { onMount } from "svelte"
 
-  import { LOCALSTORAGE_CLIENT_ID } from '#/constants'
+  import { LOCALSTORAGE_CLIENT_ID } from "#/constants"
 
-  import ConnectionStatus from './components/connection-status.svelte'
-  import QrCode from './components/qr-code.svelte'
-  import Turnstile from './components/turnstile.svelte'
-  import { Session } from './lib'
-  import { generateCode } from './utils'
+  import ConnectionStatus from "./components/connection-status.svelte"
+  import QrCode from "./components/qr-code.svelte"
+  import Turnstile from "./components/turnstile.svelte"
+  import { Session } from "./lib"
+  import { generateCode } from "./utils"
 
   const clientId = localStorage.getItem(LOCALSTORAGE_CLIENT_ID)!
-  const room = window.location.pathname.split('/')[1] || generateCode()
+  const room = window.location.pathname.split("/")[1] || generateCode()
 
   const session = new Session({ room, clientId })
 
@@ -19,7 +19,7 @@
     if (!data) return
 
     void session
-      .send({ files: Array.from(data.files), text: data.getData('text/plain') })
+      .send({ files: Array.from(data.files), text: data.getData("text/plain") })
       .catch(console.error)
   }
 
@@ -30,18 +30,18 @@
   }
 
   const canCopy = (file: File) =>
-    file.type === 'text/plain' ||
-    (typeof ClipboardItem !== 'undefined' && ClipboardItem.supports(file.type))
+    file.type === "text/plain" ||
+    (typeof ClipboardItem !== "undefined" && ClipboardItem.supports(file.type))
 
   const onCopy = async (file: File) => {
-    if (file.type === 'text/plain') await navigator.clipboard.writeText(await file.text())
+    if (file.type === "text/plain") await navigator.clipboard.writeText(await file.text())
     else if (canCopy(file))
       await navigator.clipboard.write([new ClipboardItem({ [file.type]: file })])
   }
 
   const onSave = (file: File) => {
     const url = URL.createObjectURL(file)
-    const a = document.createElement('a')
+    const a = document.createElement("a")
     a.href = url
     a.download = file.name
     a.click()

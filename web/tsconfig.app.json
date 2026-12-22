@@ -3,7 +3,7 @@
   "compilerOptions": {
     "target": "es2023",
     "module": "esnext",
-    "types": ["svelte", "vite/client"],
+    "types": ["svelte", "vite-plus/client"],
     "allowArbitraryExtensions": true,
     "noEmit": true,
     "allowJs": true,
@@ -14,5 +14,6 @@
       "#/*": ["./src/*"]
     }
   },
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte"]
 }

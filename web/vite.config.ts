@@ -1,6 +1,6 @@
-import { svelte } from '@sveltejs/vite-plugin-svelte'
-import UnoCSS from 'unocss/vite'
-import { defineConfig, loadEnv } from 'vite'
+import { svelte } from "@sveltejs/vite-plugin-svelte"
+import UnoCSS from "unocss/vite"
+import { defineConfig, loadEnv } from "vite-plus"
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd())
@@ -12,10 +12,10 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       proxy: {
-        '/api': {
+        "/api": {
           target: env.VITE_API_URL,
           changeOrigin: true,
-          rewrite: (url) => url.replace(/^\/api/, ''),
+          rewrite: (url) => url.replace(/^\/api/, ""),
         },
       },
     },
