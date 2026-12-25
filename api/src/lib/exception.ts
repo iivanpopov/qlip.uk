@@ -8,14 +8,9 @@ export class Exception {
   ) {}
 
   toResponse() {
-    return new Response(
-      JSON.stringify({
-        error: { name: this.name, message: this.message },
-      }),
-      {
-        status: this.status,
-        headers: { "Content-Type": "application/json" },
-      },
+    return Response.json(
+      { error: { name: this.name, message: this.message } },
+      { status: this.status },
     )
   }
 

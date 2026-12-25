@@ -2,13 +2,12 @@ import { sValidator } from "@hono/standard-validator"
 import { honoLogger } from "@logtape/hono"
 import { cors } from "hono/cors"
 import { ofetch } from "ofetch"
-import z from "zod"
+import { z } from "zod"
 
 import { TURN_CREDENTIAL_TTL, TURN_CREDENTIALS_URL, TURNSTILE_VERIFY_URL } from "#/constants"
 import { Exception } from "#/lib/exception"
 import { hono } from "#/lib/hono"
 import { logger } from "#/lib/logger"
-import { Room } from "#/objects/room"
 
 import { rateLimit } from "./middleware/rate-limit"
 
@@ -20,6 +19,7 @@ app.use(honoLogger({ context: true }))
 app.onError((error) => {
   if (error instanceof Exception) return error.toResponse()
   logger.error(error)
+  // oxlint-disable-next-line unicorn/throw-new-error
   return Exception.InternalServerError().toResponse()
 })
 
@@ -35,6 +35,7 @@ app.get("/ice", rateLimit, sValidator("query", GetCredentialsSearchSchema), asyn
     },
   }).catch(() => ({ _error: true }))
 
+  // oxlint-disable-next-line unicorn/throw-new-error
   if (_error) return Exception.InternalServerError().toResponse()
   if (!success) return Exception.Forbidden().toResponse()
 
@@ -70,5 +71,5 @@ app.get(
   },
 )
 
-export { Room }
+export { Room } from "#/objects/room"
 export default app

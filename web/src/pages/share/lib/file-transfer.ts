@@ -2,7 +2,7 @@ const CHUNK_SIZE = 16 * 1024
 
 interface FileTransport {
   readonly isOpen: boolean
-  send(message: string | ArrayBuffer): void
+  send: (message: string | ArrayBuffer) => void
 }
 
 type Metadata = { type: "start"; name: string; mime: string; size: number } | { type: "end" }
@@ -31,19 +31,22 @@ export class FileTransfer {
 
   flush(): Promise<void> {
     if (this.sending) return this.sending
-    if (!this.transport.isOpen || !this.outgoing.length) return Promise.resolve()
+    if (!this.transport.isOpen || this.outgoing.length === 0) return Promise.resolve()
 
     const queue = this.outgoing
 
-    this.sending = Promise.resolve().then(async () => {
+    const run = async () => {
+      await Promise.resolve()
       try {
-        while (queue.length && this.transport.isOpen && queue === this.outgoing) {
+        while (queue.length > 0 && this.transport.isOpen && queue === this.outgoing) {
           const file = queue[0]
           this.transport.send(
             JSON.stringify({ type: "start", name: file.name, mime: file.type, size: file.size }),
           )
 
           for (let offset = 0; offset < file.size; offset += CHUNK_SIZE) {
+            // Sequential chunk reads preserve chunk order and bound memory usage for large files.
+            // oxlint-disable-next-line no-await-in-loop
             const chunk = await file.slice(offset, offset + CHUNK_SIZE).arrayBuffer()
             if (queue !== this.outgoing || !this.transport.isOpen) return
             this.transport.send(chunk)
@@ -55,7 +58,9 @@ export class FileTransfer {
       } finally {
         this.sending = null
       }
-    })
+    }
+
+    this.sending = run()
 
     return this.sending
   }

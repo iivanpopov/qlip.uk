@@ -1,4 +1,5 @@
 import { oxfmt } from "@iivanpopov/oxfmt"
+import { oxlint } from "@iivanpopov/oxlint"
 import { defineConfig } from "vite-plus"
 
 export default defineConfig({
@@ -6,15 +7,17 @@ export default defineConfig({
     svelte: true,
     ignorePatterns: ["**/.svelte-check/**", "**/.cloudflare/**", "**/.wrangler/**"],
   }),
-  lint: {
-    plugins: ["oxc", "typescript", "unicorn", "import"],
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-    ignorePatterns: ["**/dist/**", "**/.svelte-check/**", "**/.cloudflare/**", "**/.wrangler/**"],
-    categories: {
-      correctness: "error",
-    },
-    rules: {
-      "vite-plus/prefer-vite-plus-imports": "error",
-    },
-  },
+  lint: oxlint({
+    vitePlus: true,
+    svelte: true,
+    ignorePatterns: ["**/.cloudflare/**", "**/.wrangler/**"],
+    overrides: [
+      {
+        files: ["api/src/index.ts", "web/src/main.ts"],
+        rules: {
+          "import/no-default-export": "off",
+        },
+      },
+    ],
+  }),
 })

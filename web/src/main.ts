@@ -6,7 +6,11 @@ import { LOCALSTORAGE_CLIENT_ID } from "./constants"
 import "virtual:uno.css"
 import "./assets/styles/global.css"
 
-if (!localStorage.getItem(LOCALSTORAGE_CLIENT_ID))
+if (!localStorage.getItem(LOCALSTORAGE_CLIENT_ID)) {
   localStorage.setItem(LOCALSTORAGE_CLIENT_ID, crypto.randomUUID())
+}
 
-export default mount(App, { target: document.getElementById("app")! })
+const target = document.querySelector("#app")
+if (!target) throw new Error("App mount target #app not found")
+
+export default mount(App, { target })

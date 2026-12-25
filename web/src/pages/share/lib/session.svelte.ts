@@ -13,10 +13,20 @@ export class Session {
       room,
       clientId,
       onMessage: (message) => this.transfer.receive(message),
-      onOpen: () => void this.transfer.flush().catch(console.error),
+      onOpen: () => {
+        void this.flushTransfer()
+      },
       onClose: () => this.transfer.resetIncoming(),
     })
     this.transfer = new FileTransfer(this.connection, (file) => this.received.push(file))
+  }
+
+  private async flushTransfer() {
+    try {
+      await this.transfer.flush()
+    } catch (error) {
+      console.error(error)
+    }
   }
 
   get status() {

@@ -21,5 +21,6 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - "@iivanpopov/lefthook@0.1.0"
   - "@iivanpopov/oxfmt@0.1.0"
+  - "@iivanpopov/oxlint@0.1.2"
   - "@sveltejs/ts-content-mapper@0.2.2"
   - svelte2tsx@0.7.68

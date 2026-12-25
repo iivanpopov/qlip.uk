@@ -9,18 +9,28 @@
   import { Session } from "./lib"
   import { generateCode } from "./utils"
 
-  const clientId = localStorage.getItem(LOCALSTORAGE_CLIENT_ID)!
+  const getClientId = () => {
+    const existing = localStorage.getItem(LOCALSTORAGE_CLIENT_ID)
+    if (existing) return existing
+    const created = crypto.randomUUID()
+    localStorage.setItem(LOCALSTORAGE_CLIENT_ID, created)
+    return created
+  }
+
+  const clientId = getClientId()
   const room = window.location.pathname.split("/")[1] || generateCode()
 
   const session = new Session({ room, clientId })
 
-  const onPaste = (event: ClipboardEvent) => {
+  const onPaste = async (event: ClipboardEvent) => {
     const data = event.clipboardData
     if (!data) return
 
-    void session
-      .send({ files: Array.from(data.files), text: data.getData("text/plain") })
-      .catch(console.error)
+    try {
+      await session.send({ files: [...data.files], text: data.getData("text/plain") })
+    } catch (error) {
+      console.error(error)
+    }
   }
 
   const onPasteButton = async () => {
@@ -35,8 +45,9 @@
 
   const onCopy = async (file: File) => {
     if (file.type === "text/plain") await navigator.clipboard.writeText(await file.text())
-    else if (canCopy(file))
+    else if (canCopy(file)) {
       await navigator.clipboard.write([new ClipboardItem({ [file.type]: file })])
+    }
   }
 
   const onSave = (file: File) => {

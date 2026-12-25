@@ -36,6 +36,9 @@ importers:
       '@iivanpopov/oxfmt':
         specifier: ^0.1.0
         version: 0.1.0(oxfmt@0.83.0(svelte@5.63.0)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2)))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2))
+      '@iivanpopov/oxlint':
+        specifier: ^0.1.2
+        version: 0.1.2(oxlint@1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2)))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2))
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -255,6 +258,17 @@ packages:
       vite-plus: '>=1.0.0'
     peerDependenciesMeta:
       oxfmt:
+        optional: true
+      vite-plus:
+        optional: true
+
+  '@iivanpopov/oxlint@0.1.2':
+    resolution: {integrity: sha512-9ynqiOWOR9wm3s0Cu+Mg6kybIXDbPw/Hxr2M5lxz2Ppw8Wr4HI5trq3xkcHtNmLL++unUsiHyNjT1SAckX0JzA==}
+    peerDependencies:
+      oxlint: '>=1.90.0'
+      vite-plus: '>=1.0.0'
+    peerDependenciesMeta:
+      oxlint:
         optional: true
       vite-plus:
         optional: true
@@ -2208,6 +2222,11 @@ snapshots:
   '@iivanpopov/oxfmt@0.1.0(oxfmt@0.83.0(svelte@5.63.0)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2)))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2))':
     optionalDependencies:
       oxfmt: 0.83.0(svelte@5.63.0)(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2))
+      vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2)
+
+  '@iivanpopov/oxlint@0.1.2(oxlint@1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2)))(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2))':
+    optionalDependencies:
+      oxlint: 1.98.0(vite-plus@1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2))
       vite-plus: 1.11.1(@types/node@26.6.12)(@vitest/ui@5.1.2(vitest@5.1.2))(jiti@2.7.0)(svelte@5.63.0)(typescript@7.1.2)
 
   '@img/colour@1.1.0': {}

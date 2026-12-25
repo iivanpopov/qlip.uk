@@ -12,7 +12,7 @@ const EXTENSIONS: Record<string, string> = {
   "application/pdf": "pdf",
 }
 
-export function generateFileName(mime: string) {
+export const generateFileName = (mime: string) => {
   const type = mime.split(";", 1)[0].trim().toLowerCase()
   const extension = EXTENSIONS[type] ?? "bin"
 

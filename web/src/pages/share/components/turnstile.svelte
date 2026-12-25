@@ -23,7 +23,7 @@
     "offlabel-show-privacy"?: boolean
     "offlabel-show-help"?: boolean
     callback?: (token: string) => void
-    "error-callback"?: (errorCode: string) => boolean | void
+    "error-callback"?: (errorCode: string) => boolean | undefined
     "expired-callback"?: () => void
     "timeout-callback"?: () => void
     "before-interactive-callback"?: () => void
