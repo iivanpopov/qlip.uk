@@ -1,6 +1,5 @@
 extends:
-  - node_modules/@iivanpopov/lefthook/vp.yml
-  - node_modules/@iivanpopov/lefthook/conventional-commits.yml
+  - node_modules/@iivanpopov/lefthook/lefthook.yml
 
 pre-commit:
   jobs:
